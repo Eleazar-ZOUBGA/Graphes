@@ -31,8 +31,7 @@ class ArcForward extends Arc {
      * @param roadInformation Road information for this arc.
      * @param points Points representing this arc.
      */
-    protected ArcForward(Node origin, Node dest, float length, RoadInformation roadInformation,
-            List<Point> points) {
+    protected ArcForward(Node origin, Node dest, float length, RoadInformation roadInformation, List<Point> points) {
         this.origin = origin;
         this.destination = dest;
         this.length = length;

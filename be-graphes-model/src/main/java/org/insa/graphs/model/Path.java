@@ -32,9 +32,12 @@ public class Path {
      * 
      * @deprecated Need to be implemented.
      */
-    public static Path createFastestPathFromNodes(Graph graph, List<Node> nodes)
-            throws IllegalArgumentException {
+    public static Path createFastestPathFromNodes(Graph graph, List<Node> nodes) throws IllegalArgumentException {
         List<Arc> arcs = new ArrayList<Arc>();
+
+        for (Node nod : nodes) {
+
+        }
         // TODO:
         return new Path(graph, arcs);
     }
@@ -213,9 +216,13 @@ public class Path {
      * @deprecated Need to be implemented.
      */
     public float getLength() {
-        // TODO:
-        return 0;
+        float len = 0;
+        for (Arc arc : this.arcs) {
+            len += arc.getLength();
+        }
+        return len ;
     }
+    //    private final List<Arc> arcs;
 
     /**
      * Compute the time required to travel this path if moving at the given speed.
@@ -228,8 +235,10 @@ public class Path {
      * @deprecated Need to be implemented.
      */
     public double getTravelTime(double speed) {
-        // TODO:
-        return 0;
+        float len = this.getLength() ;
+        double time;
+        time = (len / speed) * 3.6;
+        return time;
     }
 
     /**
