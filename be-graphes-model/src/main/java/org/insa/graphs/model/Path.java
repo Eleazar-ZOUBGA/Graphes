@@ -321,8 +321,15 @@ public class Path {
      * @deprecated Need to be implemented.
      */
     public double getMinimumTravelTime() {
-        // TODO:
-        return 0;
+        double time = 0;
+        List<Arc> arcs = this.arcs;
+        for (int i=0; i<arcs.size(); i++) {
+            Arc arc = arcs.get(i);
+            time += arc.getLength() / arc.getRoadInformation().getMaximumSpeed() * 3.6;
+            System.out.println("i : " + i + " time : " + time + "\n");
+            System.out.println("arc.getLength() : " + arc.getLength() + ", arc.getRoadInformation().getMaximumSpeed() : " + arc.getRoadInformation().getMaximumSpeed() + "\n");
+        }
+        return time;
     }
 
 }
