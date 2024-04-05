@@ -3,6 +3,7 @@ package org.insa.graphs.model;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Iterator;
 
 /**
  * <p>
@@ -33,13 +34,47 @@ public class Path {
      * @deprecated Need to be implemented.
      */
     public static Path createFastestPathFromNodes(Graph graph, List<Node> nodes) throws IllegalArgumentException {
-        List<Arc> arcs = new ArrayList<Arc>();
-
-        for (Node nod : nodes) {
-
+        List<Arc> arcs = new ArrayList<Arc>();                  // to add all arcs before returning
+        System.out.println("nodes.size() = " + nodes.size());
+        
+        if (nodes.size() == 1){                                 //handle when there is only 1 node
+            System.out.println("size1");
+            return new Path(graph,nodes.get(0));
         }
-        // TODO:
-        return new Path(graph, arcs);
+        else{                                                   //handle when there are at least 2 nodes
+            for (int i=0; i<nodes.size()-1; i++){
+                Node currNode = nodes.get(i);
+                Node nextNode = nodes.get(i+1);
+                System.out.println("Entering first for, currNode = " + currNode.getId() + " nextNode = " + nextNode.getId() + "\n");
+
+                List<Arc> currNodeSuccessors = currNode.getSuccessors();
+                Iterator<Arc> itSuc = currNodeSuccessors.iterator();
+                boolean found = false;
+                double shortestTime = 1000000000;
+                Arc shortestArc = currNodeSuccessors.get(0);
+
+                while(itSuc.hasNext()) {
+                    Arc nextSuc = itSuc.next();
+                    System.out.println("Entering second while, origin = " + nextSuc.getOrigin().getId() + " destination = " + nextSuc.getDestination().getId() + "\n");
+
+                    //search for the shortest correct arc
+                    if (nextSuc.getDestination() == nextNode && nextSuc.getTravelTime(nextSuc.getRoadInformation().getMaximumSpeed()) < shortestTime){
+                        shortestArc = nextSuc;
+                        shortestTime = nextSuc.getTravelTime(nextSuc.getRoadInformation().getMaximumSpeed());
+                        found = true;
+                    }
+                    
+                }
+                if (found == true) { //add the sortest arc found that has the correct destination
+                    System.out.println("add\n");
+                    arcs.add(shortestArc);
+                } 
+                if (found == false) {throw new IllegalArgumentException();} 
+                
+            }
+            return new Path(graph, arcs);         
+        } 
+        
     }
 
     /**
@@ -56,11 +91,47 @@ public class Path {
      * 
      * @deprecated Need to be implemented.
      */
-    public static Path createShortestPathFromNodes(Graph graph, List<Node> nodes)
-            throws IllegalArgumentException {
-        List<Arc> arcs = new ArrayList<Arc>();
-        // TODO:
-        return new Path(graph, arcs);
+    public static Path createShortestPathFromNodes(Graph graph, List<Node> nodes) throws IllegalArgumentException {
+        List<Arc> arcs = new ArrayList<Arc>();                  // to add all arcs before returning
+        System.out.println("nodes.size() = " + nodes.size());
+        
+        if (nodes.size() == 1){                                 //handle when there is only 1 node
+            System.out.println("size1");
+            return new Path(graph,nodes.get(0));
+        }
+        else{                                                   //handle when there are at least 2 nodes
+            for (int i=0; i<nodes.size()-1; i++){
+                Node currNode = nodes.get(i);
+                Node nextNode = nodes.get(i+1);
+                System.out.println("Entering first for, currNode = " + currNode.getId() + " nextNode = " + nextNode.getId() + "\n");
+
+                List<Arc> currNodeSuccessors = currNode.getSuccessors();
+                Iterator<Arc> itSuc = currNodeSuccessors.iterator();
+                boolean found = false;
+                float shortestLength = 1000000000;
+                Arc shortestArc = currNodeSuccessors.get(0);
+
+                while(itSuc.hasNext()) {
+                    Arc nextSuc = itSuc.next();
+                    System.out.println("Entering second while, origin = " + nextSuc.getOrigin().getId() + " destination = " + nextSuc.getDestination().getId() + "\n");
+
+                    //search for the shortest correct arc
+                    if (nextSuc.getDestination() == nextNode && nextSuc.getLength() < shortestLength){
+                        shortestArc = nextSuc;
+                        shortestLength = nextSuc.getLength();
+                        found = true;
+                    }
+                    
+                }
+                if (found == true) { //add the sortest arc found that has the correct destination
+                    System.out.println("add\n");
+                    arcs.add(shortestArc);
+                } 
+                if (found == false) {throw new IllegalArgumentException();} 
+                
+            }
+            return new Path(graph, arcs);         
+        } 
     }
 
     /**
