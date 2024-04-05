@@ -103,7 +103,7 @@ public class Path {
             for (int i=0; i<nodes.size()-1; i++){
                 Node currNode = nodes.get(i);
                 Node nextNode = nodes.get(i+1);
-                System.out.println("Entering first for, currNode = " + currNode.getId() + " nextNode = " + nextNode.getId() + "\n");
+                //System.out.println("Entering first for, currNode = " + currNode.getId() + " nextNode = " + nextNode.getId() + "\n");
 
                 List<Arc> currNodeSuccessors = currNode.getSuccessors();
                 Iterator<Arc> itSuc = currNodeSuccessors.iterator();
@@ -113,7 +113,7 @@ public class Path {
 
                 while(itSuc.hasNext()) {
                     Arc nextSuc = itSuc.next();
-                    System.out.println("Entering second while, origin = " + nextSuc.getOrigin().getId() + " destination = " + nextSuc.getDestination().getId() + "\n");
+                    //System.out.println("Entering second while, origin = " + nextSuc.getOrigin().getId() + " destination = " + nextSuc.getDestination().getId() + "\n");
 
                     //search for the shortest correct arc
                     if (nextSuc.getDestination() == nextNode && nextSuc.getLength() < shortestLength){
@@ -124,7 +124,7 @@ public class Path {
                     
                 }
                 if (found == true) { //add the sortest arc found that has the correct destination
-                    System.out.println("add\n");
+                    //System.out.println("add\n");
                     arcs.add(shortestArc);
                 } 
                 if (found == false) {throw new IllegalArgumentException();} 
@@ -275,8 +275,30 @@ public class Path {
      * @deprecated Need to be implemented.
      */
     public boolean isValid() {
-        // TODO:
-        return false;
+       boolean res = false;
+       //Node node = this.arcs.get(0).getOrigin();
+       if(this.size() == 0){
+           res = true;
+       }
+       else if(this.size() == 1){
+           res = true;
+       }
+       else{
+           if(this.getOrigin().getId() == this.arcs.get(0).getOrigin().getId()){
+               for(int i =0; i < (this.size())-2; i++){
+                   System.out.println("this.arcs.get(i).getDestination().getId() : " + this.arcs.get(i).getDestination().getId() + ", this.arcs.get(i+1).getOrigin().getId() : " + this.arcs.get(i+1).getOrigin().getId());
+                   if(this.arcs.get(i).getDestination().getId() == this.arcs.get(i+1).getOrigin().getId()){
+                       
+                   //this.arcs.get(i).getDestination() == this.arcs.get(i+1).getOrigin()){
+                       res = true;
+                   }
+                   else {
+                       return false;
+                   }
+               }
+           }
+       }
+       return res;
     }
 
     /**
@@ -326,8 +348,6 @@ public class Path {
         for (int i=0; i<arcs.size(); i++) {
             Arc arc = arcs.get(i);
             time += arc.getLength() / arc.getRoadInformation().getMaximumSpeed() * 3.6;
-            System.out.println("i : " + i + " time : " + time + "\n");
-            System.out.println("arc.getLength() : " + arc.getLength() + ", arc.getRoadInformation().getMaximumSpeed() : " + arc.getRoadInformation().getMaximumSpeed() + "\n");
         }
         return time;
     }
