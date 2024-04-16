@@ -135,9 +135,39 @@ public class BinaryHeap<E extends Comparable<E>> implements PriorityQueue<E> {
         this.percolateUp(index);
     }
 
+    /*
+    // complexité : log(n)
+    private int BinHeapIndexOf(E x) throws ElementNotFoundException {
+        int index = -1;
+        if (this.isEmpty()){
+            throw new ElementNotFoundException(x);
+        } 
+        //le noeud est bon : renvoyer son index
+        //le fils gauche existe
+        //le fils droit existe
+        //aucun fils -> exception
+        return index;
+    }*/
+
     @Override
-    public void remove(E x) throws ElementNotFoundException {
-        // TODO:
+    public void remove(E x) throws ElementNotFoundException, EmptyPriorityQueueException {
+        E del;
+        int index_x;
+
+        if (this.isEmpty()){
+            throw new ElementNotFoundException(x);
+        } 
+
+        index_x = this.array.indexOf(x);
+        if (index_x == -1 || index_x > this.currentSize) { 
+            throw new ElementNotFoundException(x);
+        }
+        else {
+            // the element gets set to the min then moved up to the root and then deleted
+            this.arraySet(index_x, findMin());
+            this.percolateUp(index_x);
+            del = this.deleteMin();
+        } 
     }
 
     @Override

@@ -243,7 +243,7 @@ public abstract class PriorityQueueTest {
 
     @Test
     public void testDeleteThenRemove() {
-        Assume.assumeFalse(queue.isEmpty());
+        Assume.assumeFalse(queue.isEmpty(                                                                                                                                                                                                                             ));
         while (!queue.isEmpty()) {
             MutableInteger min = queue.deleteMin();
             try {
