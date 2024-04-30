@@ -3,7 +3,7 @@ package org.insa.graphs.algorithm.shortestpath;
 import org.insa.graphs.model.Node;
 import org.insa.graphs.model.Arc;
 
-public class Label{
+public class Label implements Comparable<Label>{
 
     private Node sommet_courant; // Sommet du Label
     boolean marque; // Vrai lorsque le coût min de ce sommet est définitivement connu par l'algorithme
@@ -31,10 +31,22 @@ public class Label{
     }
 
     // Associer un label a chaque noeud :
-    public void setLabel(Node node, boolean mrq, int cr, Arc pere){
+    public Label(Node node, boolean mrq, int cr){
+        this.sommet_courant = node;
+        this.marque = mrq;
+        this.cout_realise = cr;
+        this.sommet_pere = null;
+    }
+
+    // Associer un label a chaque noeud :
+    public Label(Node node, boolean mrq, int cr, Arc pere){
         this.sommet_courant = node;
         this.marque = mrq;
         this.cout_realise = cr;
         this.sommet_pere = pere;
+    }
+
+    public int compareTo(Label Label2) {
+        return this.cout_realise - Label2.cout_realise;
     }
 }
