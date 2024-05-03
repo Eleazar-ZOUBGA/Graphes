@@ -14,20 +14,6 @@ import org.insa.graphs.algorithm.utils.*;
 
 public class DijkstraAlgorithm extends ShortestPathAlgorithm {
 
-    // Verify if some node is not marked : 
-    // EQUIVALENT TO ISEMPTY()
-    private boolean is_not_marked(List<Label> Labels){
-        boolean res = false;
-        for(int i = 0; i < Labels.size(); i++){
-            if(Labels.get(i).marque == false){
-                res = true;
-                break;
-            }
-        }
-        return res;
-    }
-
-
     public DijkstraAlgorithm(ShortestPathData data) {
         super(data);
     }
@@ -36,92 +22,74 @@ public class DijkstraAlgorithm extends ShortestPathAlgorithm {
     protected ShortestPathSolution doRun() {
         final ShortestPathData data = getInputData();
         ShortestPathSolution solution = null;
-       
-    
-        
+
         // TODO:
         // Retrieve the graph.
         Graph graph = data.getGraph();
-
         final int nbNodes = graph.size();
 
-        /*
-        // Initialize array of distances.
-        double[] distances = new double[nbNodes];
-        Arrays.fill(distances, Double.POSITIVE_INFINITY);
-        distances[data.getOrigin().getId()] = 0;
-        */
+        // Tas Labélisé pour les sommets marques
+        BinaryHeap<Label> heap = new BinaryHeap<Label>();
+
+        // Tableau de labels : tous les labels
+        // List<Label> allLabels; C'est mieux que l'on fasse un tableau plutôt qu'une
+        // liste:
+        Label[] allLabels = new Label[nbNodes];
+
+        // INITIALISATION
+        for (int i = 1; i < graph.getNodes().size(); i++) {
+            Node node_i = graph.getNodes().get(i);
+            Label label_i = new Label(node_i, false, (int) Double.POSITIVE_INFINITY, null);
+            // allLabels.add(label_i); // A revoir
+        }
+
+        // Predecesseurs :
+        Arc[] allpredArcs = new Arc[nbNodes];
+
+        Label LabelOrigin = new Label(data.getOrigin(), true, 0); // Le sommet origine est marqué car on connait son
+                                                                  // coût
+        heap.insert(LabelOrigin);
 
         // Notify observers about the first event (origin processed).
         notifyOriginProcessed(data.getOrigin());
 
-        /*
-        // Initialize array of predecessors.
-        Arc[] predecessorArcs = new Arc[nbNodes];
-        */
-
-        // Actual algorithm, we will assume the graph does not contain negative
-        // cycle...
-        is_not_marked
-
-        //Tas pour les sommets non marques
-        BinaryHeap <Label> heap = new BinaryHeap<Label>();
-
-        //Tableau de labels : tous les labels
-        List<Label> allLabels;
-
-
-        //INITIALISATION
-        for (int i=1; i< graph.getNodes().size();i++) {
-            Node node_i = graph.getNodes().get(i);
-            Label label_i = new Label(node_i, false, (int)Double.POSITIVE_INFINITY, null);
-            allLabels.add(label_i);
-        }
-
-        Label LabelOrigin = new Label(data.getOrigin(), false, 0);
-        heap.insert(LabelOrigin);
-
-        
-
-        //ITERATION
-        while(is_not_marked(allLabels)) {
+        // ITERATION
+        while (!heap.isEmpty()) {
             Label x = heap.findMin();
+            heap.deleteMin(); // Une fois que le sommet est marqué, on peut le supprimer du tas
             x.marque = true;
 
-            for(Arc arc: x.getSommet().getSuccessors()){
+            // Notify observers that the node has been marked :
+            notifyNodeMarked(x.getSommet());
 
-
+            for (Arc arc : x.getSommet().getSuccessors()) {
+                Node y = arc.getDestination(); // C'est tous les successeurs de x
+                // Créons un label pour y :
+                Label label_y = allLabels[y.getId()];
+                if (!label_y.marque == false) {
+                    double newCost = x.getCost() + arc.getLength(); // Calcul du nouveau cout
+                    if (newCost < label_y.getCost()) {
+                        label_y.cout_realise = (int) newCost; // Mise à jour du coût
+                        label_y.sommet_pere = arc; // Mis à jour du prédécesseur pour y
+                        heap.insert(label_y);
+                    }
+                }
             }
         }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         // Destination has no predecessor, the solution is infeasible...
-        if (predecessorArcs[data.getDestination().getId()] == null) {
+        if (allpredArcs[data.getDestination().getId()] == null) {
             solution = new ShortestPathSolution(data, Status.INFEASIBLE);
-        }
-        else {
+        } else {
 
             // The destination has been found, notify the observers.
             notifyDestinationReached(data.getDestination());
 
             // Create the path from the array of predecessors...
             ArrayList<Arc> arcs = new ArrayList<>();
-            Arc arc = predecessorArcs[data.getDestination().getId()];
+            Arc arc = allpredArcs[data.getDestination().getId()];
             while (arc != null) {
                 arcs.add(arc);
-                arc = predecessorArcs[arc.getOrigin().getId()];
+                arc = allpredArcs[arc.getOrigin().getId()];
             }
 
             // Reverse the path...
@@ -134,4 +102,15 @@ public class DijkstraAlgorithm extends ShortestPathAlgorithm {
         return solution;
     }
 
+    /*
+     * Crée et retourne le Label correspondant au Node
+     * protected Label newLabel(Node node, ShortestPathData data) {
+     * return new Label(node);
+     * }
+     * 
+     * Retourne le nombre de sommets visités
+     * public int getNbSommetsVisites() {
+     * return this.nbSommetsVisites;
+     * }
+     */
 }
