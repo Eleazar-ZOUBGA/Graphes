@@ -21,7 +21,7 @@ public class DijkstraAlgorithm extends ShortestPathAlgorithm {
     @Override
     protected ShortestPathSolution doRun() {
         final ShortestPathData data = getInputData();
-        ShortestPathSolution solution = null;
+        System.out.println("Entree code" + data.getOrigin() + data.getDestination());
 
         // TODO:
         // Retrieve the graph.
@@ -37,25 +37,29 @@ public class DijkstraAlgorithm extends ShortestPathAlgorithm {
         Label[] allLabels = new Label[nbNodes];
 
         // INITIALISATION
-        for (int i = 1; i < graph.getNodes().size(); i++) {
+        for (int i = 0; i < nbNodes; i++) {
             Node node_i = graph.getNodes().get(i);
             Label label_i = new Label(node_i, false, (int) Double.POSITIVE_INFINITY, null);
-            // allLabels.add(label_i); // A revoir
+            allLabels[i] = label_i;
+            System.out.println("Initialisation");
         }
 
         // Predecesseurs :
         Arc[] allpredArcs = new Arc[nbNodes];
 
-        Label LabelOrigin = new Label(data.getOrigin(), true, 0); // Le sommet origine est marqué car on connait son
-                                                                  // coût
+        Label LabelOrigin = new Label(data.getOrigin(), true, 0, null); // Le sommet origine est marqué car on connait son coût
+        allLabels[LabelOrigin.getSommet().getId()] = LabelOrigin;                
+        
         heap.insert(LabelOrigin);
 
         // Notify observers about the first event (origin processed).
         notifyOriginProcessed(data.getOrigin());
 
         // ITERATION
-        while (!heap.isEmpty()) {
-            Label x = heap.findMin();
+        Label x = heap.findMin();
+        while (!heap.isEmpty() && x.getSommet() != data.getDestination()) {
+            System.out.println("Entree while noeud : " + x.getSommet());
+            
             heap.deleteMin(); // Une fois que le sommet est marqué, on peut le supprimer du tas
             x.marque = true;
 
@@ -63,34 +67,58 @@ public class DijkstraAlgorithm extends ShortestPathAlgorithm {
             notifyNodeMarked(x.getSommet());
 
             for (Arc arc : x.getSommet().getSuccessors()) {
+                System.out.println("Entree for");
                 Node y = arc.getDestination(); // C'est tous les successeurs de x
-                // Créons un label pour y :
+                // Récupérons le label pour y :
                 Label label_y = allLabels[y.getId()];
-                if (!label_y.marque == false) {
+                if (label_y.marque == false) {
+                    System.out.println("Entree if");
                     double newCost = x.getCost() + arc.getLength(); // Calcul du nouveau cout
                     if (newCost < label_y.getCost()) {
+                        notifyNodeReached(arc.getDestination());
+                        if (label_y.marque == true && label_y.getCost() != Double.POSITIVE_INFINITY) {
+                            heap.remove(label_y);
+                        }
                         label_y.cout_realise = (int) newCost; // Mise à jour du coût
                         label_y.sommet_pere = arc; // Mis à jour du prédécesseur pour y
+                        allLabels[y.getId()] = label_y;
                         heap.insert(label_y);
+                        allpredArcs[arc.getDestination().getId()] = arc;
                     }
                 }
             }
+            x = heap.findMin();
         }
+
+        ShortestPathSolution solution = null;
+
         // Destination has no predecessor, the solution is infeasible...
         if (allpredArcs[data.getDestination().getId()] == null) {
+            System.out.println("The path");
             solution = new ShortestPathSolution(data, Status.INFEASIBLE);
-        } else {
+            System.out.println("is not found");
 
+        } else {
+            System.out.println("The path is found");
             // The destination has been found, notify the observers.
             notifyDestinationReached(data.getDestination());
 
+
             // Create the path from the array of predecessors...
             ArrayList<Arc> arcs = new ArrayList<>();
-            Arc arc = allpredArcs[data.getDestination().getId()];
-            while (arc != null) {
-                arcs.add(arc);
-                arc = allpredArcs[arc.getOrigin().getId()];
+
+            Node dest = data.getDestination();
+            //Node ori = data.getOrigin();
+            Label lab = allLabels[dest.getId()];
+            while (lab.getSom_per() != null){
+                System.out.println("Tremonter");
+                arcs.add(lab.getSom_per());
+
+                // remonter
+                dest = lab.getSom_per().getOrigin();
+                lab = allLabels[dest.getId()];
             }
+
 
             // Reverse the path...
             Collections.reverse(arcs);
@@ -102,15 +130,4 @@ public class DijkstraAlgorithm extends ShortestPathAlgorithm {
         return solution;
     }
 
-    /*
-     * Crée et retourne le Label correspondant au Node
-     * protected Label newLabel(Node node, ShortestPathData data) {
-     * return new Label(node);
-     * }
-     * 
-     * Retourne le nombre de sommets visités
-     * public int getNbSommetsVisites() {
-     * return this.nbSommetsVisites;
-     * }
-     */
 }
