@@ -41,7 +41,6 @@ public class DijkstraAlgorithm extends ShortestPathAlgorithm {
             Node node_i = graph.getNodes().get(i);
             Label label_i = new Label(node_i, false, (int) Double.POSITIVE_INFINITY, null);
             allLabels[i] = label_i;
-            System.out.println("Initialisation");
         }
 
         // Predecesseurs :
@@ -58,7 +57,8 @@ public class DijkstraAlgorithm extends ShortestPathAlgorithm {
         // ITERATION
         Label x = heap.findMin();
         while (!heap.isEmpty() && x.getSommet() != data.getDestination()) {
-            System.out.println("Entree while noeud : " + x.getSommet());
+            //System.out.println("Entree while noeud : " + x.getSommet());
+            
             
             heap.deleteMin(); // Une fois que le sommet est marqué, on peut le supprimer du tas
             x.marque = true;
@@ -67,15 +67,16 @@ public class DijkstraAlgorithm extends ShortestPathAlgorithm {
             notifyNodeMarked(x.getSommet());
 
             for (Arc arc : x.getSommet().getSuccessors()) {
-                System.out.println("Entree for");
                 Node y = arc.getDestination(); // C'est tous les successeurs de x
                 // Récupérons le label pour y :
                 Label label_y = allLabels[y.getId()];
-                if (label_y.marque == false) {
-                    System.out.println("Entree if");
+
+
+                if (label_y.marque == false && data.isAllowed(arc)) {
                     double newCost = x.getCost() + arc.getLength(); // Calcul du nouveau cout
+
+                    notifyNodeReached(arc.getDestination());
                     if (newCost < label_y.getCost()) {
-                        notifyNodeReached(arc.getDestination());
                         if (label_y.marque == true && label_y.getCost() != Double.POSITIVE_INFINITY) {
                             heap.remove(label_y);
                         }
@@ -111,7 +112,6 @@ public class DijkstraAlgorithm extends ShortestPathAlgorithm {
             //Node ori = data.getOrigin();
             Label lab = allLabels[dest.getId()];
             while (lab.getSom_per() != null){
-                System.out.println("Tremonter");
                 arcs.add(lab.getSom_per());
 
                 // remonter
