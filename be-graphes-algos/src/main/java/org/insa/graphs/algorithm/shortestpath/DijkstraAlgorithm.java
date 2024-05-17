@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+import org.insa.graphs.algorithm.AbstractInputData;
 import org.insa.graphs.algorithm.AbstractSolution.Status;
 import org.insa.graphs.model.Arc;
 import org.insa.graphs.model.Graph;
@@ -36,14 +37,8 @@ public class DijkstraAlgorithm extends ShortestPathAlgorithm {
         // liste:
         Label[] allLabels = new Label[nbNodes];
 
-        // INITIALISATION
-        for (int i = 0; i < nbNodes; i++) {
-            Node node_i = graph.getNodes().get(i);
-            Label label_i = new Label(node_i, false, (int) Double.POSITIVE_INFINITY, null);
-            allLabels[i] = label_i;
-            System.out.println("Initialisation");
-        }
-
+        BuildLabels(allLabels);
+        
         // Predecesseurs :
         Arc[] allpredArcs = new Arc[nbNodes];
 
@@ -87,7 +82,7 @@ public class DijkstraAlgorithm extends ShortestPathAlgorithm {
                     }
                 }
             }
-            x = heap.findMin();
+            if (!heap.isEmpty()) x = heap.findMin();
         }
 
         ShortestPathSolution solution = null;
@@ -123,11 +118,31 @@ public class DijkstraAlgorithm extends ShortestPathAlgorithm {
             // Reverse the path...
             Collections.reverse(arcs);
 
+          /*   // Verify if the retrieved solution is allowed : 
+            for( Arc ar : arcs){
+                if(!data.isAllowed(ar) == false){
+                    continue;
+                }
+            } To be verify later */
+
             // Create the final solution.
             solution = new ShortestPathSolution(data, Status.OPTIMAL, new Path(graph, arcs));
         }
 
         return solution;
+    }
+
+    public void BuildLabels(Label[] labels) {
+        
+        Graph graph = data.getGraph();
+        final int nbNodes = graph.size();
+        // INITIALISATION
+        for (int i = 0; i < nbNodes; i++) {
+            Node node_i = graph.getNodes().get(i);
+            Label label_i = new Label(node_i, false, (int) Double.POSITIVE_INFINITY, null);
+            labels[i] = label_i;
+            System.out.println("Initialisation");
+        }
     }
 
 }

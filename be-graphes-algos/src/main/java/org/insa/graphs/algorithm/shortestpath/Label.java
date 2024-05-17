@@ -9,6 +9,7 @@ public class Label implements Comparable<Label>{
     boolean marque; // Vrai lorsque le coût min de ce sommet est définitivement connu par l'algorithme
     public int cout_realise; // Coût du plus court chemin
     public Arc sommet_pere; // Sommet précédent
+    public Node som_dest; // Sommet destination
 
     public Node getSommet(){
         return this.sommet_courant;
@@ -30,6 +31,15 @@ public class Label implements Comparable<Label>{
         return this.cout_realise;
     }
 
+    public Node getDest_node(){
+        return this.som_dest;
+    }
+
+    // Get Total cost : 
+    public int getTotalCost(){
+        return this.cout_realise;
+    }
+
     // Associer un label a chaque noeud :
     public Label(Node node, boolean mrq, int cr){
         this.sommet_courant = node;
@@ -46,7 +56,16 @@ public class Label implements Comparable<Label>{
         this.sommet_pere = pere;
     }
 
+    // Associer un label a chaque noeud :
+    public Label(Node node, boolean mrq, int cr, Arc pere, Node dest){
+        this.sommet_courant = node;
+        this.marque = mrq;
+        this.cout_realise = cr;
+        this.sommet_pere = pere;
+        this.som_dest = dest;
+    }
+
     public int compareTo(Label Label2) {
-        return this.cout_realise - Label2.cout_realise;
+        return this.getTotalCost() - Label2.getTotalCost();
     }
 }
