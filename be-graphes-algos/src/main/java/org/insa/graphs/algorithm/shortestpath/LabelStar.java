@@ -17,17 +17,24 @@ import org.insa.graphs.algorithm.utils.*;
 public class LabelStar extends Label {
 
 
-    public LabelStar(Node node, boolean mrq, int cr, Arc pere, Node dest) {
+    public LabelStar(Node node, boolean mrq, int cr, Arc pere, Node dest, ShortestPathData data) {
         super(node, mrq, cr, pere);
-        cout_dest = (int)node.getPoint().distanceTo(dest.getPoint());
+        if (data.getMode() == AbstractInputData.Mode.LENGTH) {
+            cout_dest = (int)node.getPoint().distanceTo(dest.getPoint()); //probleme : dans le cas du Fastest path, le cout estimé à la destination doit être converti en la bonne unité
+        }
+        else {
+            double vitesse = data.getGraph().getGraphInformation().getMaximumSpeed() * 1000 / 3600; /////getMaximumSpeed is in kmph
+            cout_dest = (int)node.getPoint().distanceTo(dest.getPoint()) / (int)vitesse; //probleme : dans le cas du Fastest path, le cout estimé à la destination doit être converti en la bonne unité
+        }
+
     }
 
    // public Node cur_som = 
 
-    public int cout_dest; // Cout depuis le sommet jusqu'à la destination
+    public int cout_dest; // Cout noeud -> destination
 
     public int getTotalCost(){
-        return cout_realise + cout_dest; // Cout total
+        return cout_realise + cout_dest; // Cout total : origine -> noeud + noeud -> destination
     } 
 
 }

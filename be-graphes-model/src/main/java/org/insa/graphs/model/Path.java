@@ -65,7 +65,7 @@ public class Path {
                     }
                     
                 }
-                if (found == true) { //add the sortest arc found that has the correct destination
+                if (found == true) { //add the shortest arc found that has the correct destination
                     System.out.println("add\n");
                     arcs.add(shortestArc);
                 } 

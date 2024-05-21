@@ -17,7 +17,7 @@ public class AStarAlgorithm extends DijkstraAlgorithm {
         // INITIALISATION
         for (int i = 0; i < nbNodes; i++) {
             Node node_i = graph.getNodes().get(i);
-            Label label_i = new LabelStar(node_i, false, (int) Double.POSITIVE_INFINITY, null, data.getDestination());
+            Label label_i = new LabelStar(node_i, false, (int) Double.POSITIVE_INFINITY, null, data.getDestination(), data);
             labels[i] = label_i;
             System.out.println("Initialisation");
         }

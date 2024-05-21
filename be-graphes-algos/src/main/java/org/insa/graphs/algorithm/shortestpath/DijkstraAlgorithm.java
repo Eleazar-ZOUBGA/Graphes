@@ -69,11 +69,16 @@ public class DijkstraAlgorithm extends ShortestPathAlgorithm {
 
 
                 if (label_y.marque == false && data.isAllowed(arc)) {
-                    double newCost = x.getCost() + arc.getLength(); // Calcul du nouveau cout
+                    double newCost = x.getCost() + data.getCost(arc); // Calcul du nouveau cout
+                    double oldCost = label_y.getTotalCost();
 
-                    notifyNodeReached(arc.getDestination());
-                    if (newCost < label_y.getCost()) {
-                        if (label_y.marque == true && label_y.getCost() != Double.POSITIVE_INFINITY) {
+                    if (Double.isInfinite(oldCost) && Double.isFinite(newCost)) {
+                        notifyNodeReached(arc.getDestination());
+                    }
+
+                    // le cout compare est different du nouveau cout : pour le cas Astar, il ne faut pas oublier d'y rajouter le cout jusqu'a la destination 
+                    if ((newCost + label_y.getTotalCost()-label_y.getCost()) < oldCost || Double.isInfinite(oldCost)) {
+                        if (label_y.marque == true && Double.isFinite(oldCost)) {
                             heap.remove(label_y);
                         }
                         label_y.cout_realise = (int) newCost; // Mise à jour du coût
@@ -118,13 +123,6 @@ public class DijkstraAlgorithm extends ShortestPathAlgorithm {
 
             // Reverse the path...
             Collections.reverse(arcs);
-
-          /*   // Verify if the retrieved solution is allowed : 
-            for( Arc ar : arcs){
-                if(!data.isAllowed(ar) == false){
-                    continue;
-                }
-            } To be verify later */
 
             // Create the final solution.
             solution = new ShortestPathSolution(data, Status.OPTIMAL, new Path(graph, arcs));
