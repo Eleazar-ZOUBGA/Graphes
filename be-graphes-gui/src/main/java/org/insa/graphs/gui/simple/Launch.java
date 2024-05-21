@@ -48,6 +48,9 @@ public class Launch {
 
         // Visit these directory to see the list of available files on Commetud.
 
+        // Test sur le même graphe mais avec plusieurs noeuds différents : 
+        
+
         //final String mapName = "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Maps/toulouse.mapgr";
         //final String pathName = "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Paths/path_fr31insa_rangueil_r2.path";
 
