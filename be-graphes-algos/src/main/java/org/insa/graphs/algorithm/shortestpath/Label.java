@@ -7,7 +7,7 @@ public class Label implements Comparable<Label>{
 
     private Node sommet_courant; // Sommet du Label
     boolean marque; // Vrai lorsque le coût min de ce sommet est définitivement connu par l'algorithme
-    public int cout_realise; // Coût du plus court chemin
+    public double cout_realise; // Coût du plus court chemin
     public Arc sommet_pere; // Sommet précédent
     public Node som_dest; // Sommet destination
 
@@ -19,7 +19,7 @@ public class Label implements Comparable<Label>{
         return this.marque;
     }
 
-    public int getPath_cost(){
+    public double getPath_cost(){
         return this.cout_realise;
     }
 
@@ -27,7 +27,7 @@ public class Label implements Comparable<Label>{
         return this.sommet_pere;
     }
 
-    public int getCost(){
+    public double getCost(){
         return this.cout_realise;
     }
 
@@ -36,12 +36,12 @@ public class Label implements Comparable<Label>{
     }
 
     // Get Total cost : 
-    public int getTotalCost(){
+    public double getTotalCost(){
         return this.cout_realise;
     }
 
     // Associer un label a chaque noeud :
-    public Label(Node node, boolean mrq, int cr){
+    public Label(Node node, boolean mrq, double cr){
         this.sommet_courant = node;
         this.marque = mrq;
         this.cout_realise = cr;
@@ -49,7 +49,7 @@ public class Label implements Comparable<Label>{
     }
 
     // Associer un label a chaque noeud :
-    public Label(Node node, boolean mrq, int cr, Arc pere){
+    public Label(Node node, boolean mrq, double cr, Arc pere){
         this.sommet_courant = node;
         this.marque = mrq;
         this.cout_realise = cr;
@@ -57,7 +57,7 @@ public class Label implements Comparable<Label>{
     }
 
     // Associer un label a chaque noeud :
-    public Label(Node node, boolean mrq, int cr, Arc pere, Node dest){
+    public Label(Node node, boolean mrq, double cr, Arc pere, Node dest){
         this.sommet_courant = node;
         this.marque = mrq;
         this.cout_realise = cr;
@@ -66,6 +66,6 @@ public class Label implements Comparable<Label>{
     }
 
     public int compareTo(Label Label2) {
-        return this.getTotalCost() - Label2.getTotalCost();
+        return (int)(this.getTotalCost() - Label2.getTotalCost());
     }
 }

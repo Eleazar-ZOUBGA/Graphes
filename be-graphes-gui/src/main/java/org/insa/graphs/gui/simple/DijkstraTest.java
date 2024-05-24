@@ -17,6 +17,7 @@ import org.insa.graphs.model.io.GraphReader;
 import org.insa.graphs.model.io.PathReader;
 import org.insa.graphs.algorithm.*;
 import org.insa.graphs.algorithm.AbstractSolution.Status;
+import org.insa.graphs.algorithm.shortestpath.AStarAlgorithm;
 import org.insa.graphs.algorithm.shortestpath.BellmanFordAlgorithm;
 import org.insa.graphs.algorithm.shortestpath.DijkstraAlgorithm;
 import org.insa.graphs.algorithm.shortestpath.ShortestPathAlgorithm;
@@ -25,7 +26,8 @@ import org.insa.graphs.algorithm.shortestpath.ShortestPathSolution;
 import org.insa.graphs.model.Node;
 import java.lang.Math;
 import java.util.*;
-import org.insa.graphs.algorithm.AbstractInputData;
+import java.lang.Float;
+
 
 
 public class DijkstraTest {
@@ -63,8 +65,8 @@ public class DijkstraTest {
 
         // Test sur le même graphe mais avec plusieurs noeuds différents : 
 
-        final String mapName = "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Maps/haute-garonne.mapgr";
-        final String pathName = "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Paths/path_fr31_insa_bikini_canal.path";
+        final String mapName = "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Maps/insa.mapgr";
+        //final String pathName = "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Paths/path_fr31_insa_bikini_canal.path";
 
         //final String mapName = "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Maps/haute-garonne.mapgr";
         //final String pathName = "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Paths/path_fr31_insa_aeroport_time.path";
@@ -80,6 +82,7 @@ public class DijkstraTest {
         // TODO: Read the graph.
         final Graph graph = reader.read();
 
+        /*
         // Create the drawing:
         final Drawing drawing = createDrawing();
 
@@ -94,29 +97,84 @@ public class DijkstraTest {
         final Path path = pathReader.readPath(graph);
 
         // TODO: Draw the path.
-        drawing.drawPath(path);
+        drawing.drawPath(path);*/
 
         ShortestPathSolution solutionDijkstra = null; // Variable de retour pour l'algorithme de Dijkstra
         ShortestPathSolution solutionBellmanFord = null; // Variable de retour pour l'algorithme de BellmanFord
+        ShortestPathSolution solutionAStar = null; // Variable de retour pour l'algorithme de BellmanFord
         List<Node> allNodes = graph.getNodes(); //Récupérer la liste des noeuds du graph donnés
-    
-        for(int i = 0; i < graph.size(); i++){
-            startNode = graph.getNodes().get((int) Math.random()*(graph.size()-1));
-            lastNode = graph.getNodes().get((int) Math.random()*(graph.size()-1));
-            ArcInspector graphInspector = ArcInspectorFactory.getAllFilters().get(0);
+
+
+
+        // Test pour tous les arcs autorisés
+        for(int j = 0; j<graph.size(); j++){
+            Random r = new Random();
+            Random s = new Random();
+            startNode = allNodes.get((int) r.nextInt(graph.size()));
+            lastNode = allNodes.get((int) s.nextInt(graph.size()));
+            ArcInspector graphInspector = ArcInspectorFactory.getAllFilters().get(0); // i est itéré pour toutes les conditions de arcinspector, tous les types de scénarios
             final ShortestPathData data = new ShortestPathData(graph, startNode, lastNode, graphInspector);
             DijkstraAlgorithm D = new DijkstraAlgorithm(data);
             BellmanFordAlgorithm B = new BellmanFordAlgorithm(data);
-            solutionDijkstra = D.run();
-            solutionBellmanFord = B.run();
-            /*
-             * Pour que les testes soient valides, il faut 
-             * comparer les distances retournées 
-             * et comparer également les temps mis par les différents algorithmes pour les parcourir
-             */
+            AStarAlgorithm A = new AStarAlgorithm(data);
 
-            //solutionDijkstra.equals(B)
+
+            long beginBel = System.nanoTime();
+            solutionBellmanFord = B.run();
+            long endBel = System.nanoTime();
+            long timeBel = endBel - beginBel ;
+
+            long beginDij = System.nanoTime();
+            solutionDijkstra = D.run();
+            long endDij = System.nanoTime();
+            long timeDij = endDij - beginDij ;
+
+            long beginAStar = System.nanoTime();
+            solutionAStar = A.run();
+            long endAStar = System.nanoTime();
+            long timeAStar = endAStar - beginAStar;
+
+
+
+            //Vérification Dijkstra
+            if (solutionBellmanFord.getStatus() !=  Status.INFEASIBLE) {
+                float lenB = solutionBellmanFord.getPath().getLength();
+                float lenD = solutionDijkstra.getPath().getLength();
+                float lenA = solutionAStar.getPath().getLength();
+                if((Float.compare(lenB, lenD)) == 0 ){
+                   // System.out.println("Length of B and D is the same");
+
+                    //Si Dijkstra est correct, on vérifie AStar à partir de Dijkstra
+                    if((Float.compare(lenD, lenA)) == 0 ){
+                        System.out.println("Length of D and A is the same");
+
+                        //Comparer efficacité Dijkstra et AStar
+                        System.out.println("Temps d'exécution Bel : " + timeBel/1000000);
+                        System.out.println("Temps d'exécution Dijkstra : " + timeDij/1000000);
+                        //System.out.println("Temps de début Dijkstra : " + beginDij);
+                        //System.out.println("Temps de fin Dijkstra : " + endDij);
+                        System.out.println("Temps d'exécution AStar : " + timeAStar/1000000);
+                        //System.out.println("Temps de début AStar : " + beginAStar);
+                        //System.out.println("Temps de fin AStar : " + endAStar);
+                    }
+                    else{
+                        System.out.println("Length of D and A isn't the same, FAIL");
+                        System.out.println("Noeud d'origine : " + solutionDijkstra.getPath().getOrigin().getId());
+                        System.out.println("Noeud de destination : " + solutionDijkstra.getPath().getDestination().getId());
+                    }
+
+                }
+                else{
+                 //   System.out.println("Length of B and D isn't the same, FAIL");
+                }
+            }
+            else
+            {
+                System.out.println("pas de chemin trouve pour B, on ne compare pas");
+            }
+
         }
+        
 
     }
 

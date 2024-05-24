@@ -81,7 +81,7 @@ public class DijkstraAlgorithm extends ShortestPathAlgorithm {
                         if (label_y.marque == true && Double.isFinite(oldCost)) {
                             heap.remove(label_y);
                         }
-                        label_y.cout_realise = (int) newCost; // Mise à jour du coût
+                        label_y.cout_realise = newCost; // Mise à jour du coût
                         label_y.sommet_pere = arc; // Mis à jour du prédécesseur pour y
                         allLabels[y.getId()] = label_y;
                         heap.insert(label_y);
@@ -101,7 +101,7 @@ public class DijkstraAlgorithm extends ShortestPathAlgorithm {
             System.out.println("is not found");
 
         } else {
-            System.out.println("The path is found");
+            //System.out.println("The path is found");
             // The destination has been found, notify the observers.
             notifyDestinationReached(data.getDestination());
 
@@ -140,7 +140,7 @@ public class DijkstraAlgorithm extends ShortestPathAlgorithm {
             Node node_i = graph.getNodes().get(i);
             Label label_i = new Label(node_i, false, (int) Double.POSITIVE_INFINITY, null);
             labels[i] = label_i;
-            System.out.println("Initialisation");
+            //System.out.println("Initialisation");
         }
     }
 

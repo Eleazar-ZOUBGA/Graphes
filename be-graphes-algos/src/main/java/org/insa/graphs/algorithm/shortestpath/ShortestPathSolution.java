@@ -43,7 +43,7 @@ public class ShortestPathSolution extends AbstractSolution {
      * @return The path of this solution, if any.
      */
     public Path getPath() {
-        return path;
+        return this.path;
     }
 
     @Override

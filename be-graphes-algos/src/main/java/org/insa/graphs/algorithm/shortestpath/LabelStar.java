@@ -17,24 +17,23 @@ import org.insa.graphs.algorithm.utils.*;
 public class LabelStar extends Label {
 
 
-    public LabelStar(Node node, boolean mrq, int cr, Arc pere, Node dest, ShortestPathData data) {
+    public double cout_dest; // Cout noeud -> destination
+
+    public LabelStar(Node node, boolean mrq, double cr, Arc pere, Node dest, ShortestPathData data) {
         super(node, mrq, cr, pere);
-        if (data.getMode() == AbstractInputData.Mode.LENGTH) {
-            cout_dest = (int)node.getPoint().distanceTo(dest.getPoint()); //probleme : dans le cas du Fastest path, le cout estimé à la destination doit être converti en la bonne unité
+        if (data.getMode() == AbstractInputData.Mode.LENGTH) { //Avec != on règle le pb du rectangle (carte : insa, noeuds : 1336 et 1173) mais AStar prend plus de temps que Dijkstra
+            cout_dest = node.getPoint().distanceTo(dest.getPoint()); 
         }
         else {
-            double vitesse = data.getGraph().getGraphInformation().getMaximumSpeed() * 1000 / 3600; /////getMaximumSpeed is in kmph
-            cout_dest = (int)node.getPoint().distanceTo(dest.getPoint()) / (int)vitesse; //probleme : dans le cas du Fastest path, le cout estimé à la destination doit être converti en la bonne unité
+            double vitesse = (double)(data.getGraph().getGraphInformation().getMaximumSpeed() / 3.6); // Je ne suis pas sur mais à revoir 1000 / 3600 
+            cout_dest = (double)(node.getPoint().distanceTo(dest.getPoint()) / vitesse);
         }
 
     }
 
-   // public Node cur_som = 
 
-    public int cout_dest; // Cout noeud -> destination
-
-    public int getTotalCost(){
-        return cout_realise + cout_dest; // Cout total : origine -> noeud + noeud -> destination
+    public double getTotalCost(){
+        return this.cout_realise + this.cout_dest; // Cout total : origine -> noeud + noeud -> destination
     } 
 
 }
