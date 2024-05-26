@@ -65,7 +65,7 @@ public class DijkstraTest {
 
         // Test sur le même graphe mais avec plusieurs noeuds différents : 
 
-        final String mapName = "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Maps/insa.mapgr";
+        final String mapName = "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Maps/toulouse.mapgr";
         //final String pathName = "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Paths/path_fr31_insa_bikini_canal.path";
 
         //final String mapName = "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Maps/haute-garonne.mapgr";
@@ -99,8 +99,9 @@ public class DijkstraTest {
         // TODO: Draw the path.
         drawing.drawPath(path);*/
 
-        ShortestPathSolution solutionDijkstra = null; // Variable de retour pour l'algorithme de Dijkstra
+
         ShortestPathSolution solutionBellmanFord = null; // Variable de retour pour l'algorithme de BellmanFord
+        ShortestPathSolution solutionDijkstra = null; // Variable de retour pour l'algorithme de Dijkstra
         ShortestPathSolution solutionAStar = null; // Variable de retour pour l'algorithme de BellmanFord
         List<Node> allNodes = graph.getNodes(); //Récupérer la liste des noeuds du graph donnés
 
@@ -112,10 +113,10 @@ public class DijkstraTest {
             Random s = new Random();
             startNode = allNodes.get((int) r.nextInt(graph.size()));
             lastNode = allNodes.get((int) s.nextInt(graph.size()));
-            ArcInspector graphInspector = ArcInspectorFactory.getAllFilters().get(0); // i est itéré pour toutes les conditions de arcinspector, tous les types de scénarios
+            ArcInspector graphInspector = ArcInspectorFactory.getAllFilters().get(2); // i est itéré pour toutes les conditions de arcinspector, tous les types de scénarios
             final ShortestPathData data = new ShortestPathData(graph, startNode, lastNode, graphInspector);
-            DijkstraAlgorithm D = new DijkstraAlgorithm(data);
             BellmanFordAlgorithm B = new BellmanFordAlgorithm(data);
+            DijkstraAlgorithm D = new DijkstraAlgorithm(data);
             AStarAlgorithm A = new AStarAlgorithm(data);
 
 
@@ -142,7 +143,7 @@ public class DijkstraTest {
                 float lenD = solutionDijkstra.getPath().getLength();
                 float lenA = solutionAStar.getPath().getLength();
                 if((Float.compare(lenB, lenD)) == 0 ){
-                   // System.out.println("Length of B and D is the same");
+                   System.out.println("Length of B and D is the same");
 
                     //Si Dijkstra est correct, on vérifie AStar à partir de Dijkstra
                     if((Float.compare(lenD, lenA)) == 0 ){
@@ -165,7 +166,9 @@ public class DijkstraTest {
 
                 }
                 else{
-                 //   System.out.println("Length of B and D isn't the same, FAIL");
+                    System.out.println("Length of B and D isn't the same, FAIL");
+                    System.out.println("Noeud d'origine : " + solutionDijkstra.getPath().getOrigin().getId());
+                    System.out.println("Noeud de destination : " + solutionDijkstra.getPath().getDestination().getId());
                 }
             }
             else

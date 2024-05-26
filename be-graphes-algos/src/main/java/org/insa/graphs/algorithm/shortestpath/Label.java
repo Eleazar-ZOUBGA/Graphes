@@ -8,7 +8,7 @@ public class Label implements Comparable<Label>{
     private Node sommet_courant; // Sommet du Label
     boolean marque; // Vrai lorsque le coût min de ce sommet est définitivement connu par l'algorithme
     public double cout_realise; // Coût du plus court chemin
-    public Arc sommet_pere; // Sommet précédent
+    public Arc arc_pere; // Sommet précédent
     public Node som_dest; // Sommet destination
 
     public Node getSommet(){
@@ -24,7 +24,7 @@ public class Label implements Comparable<Label>{
     }
 
     public Arc getSom_per(){
-        return this.sommet_pere;
+        return this.arc_pere;
     }
 
     public double getCost(){
@@ -45,7 +45,7 @@ public class Label implements Comparable<Label>{
         this.sommet_courant = node;
         this.marque = mrq;
         this.cout_realise = cr;
-        this.sommet_pere = null;
+        this.arc_pere = null;
     }
 
     // Associer un label a chaque noeud :
@@ -53,7 +53,7 @@ public class Label implements Comparable<Label>{
         this.sommet_courant = node;
         this.marque = mrq;
         this.cout_realise = cr;
-        this.sommet_pere = pere;
+        this.arc_pere = pere;
     }
 
     // Associer un label a chaque noeud :
@@ -61,7 +61,7 @@ public class Label implements Comparable<Label>{
         this.sommet_courant = node;
         this.marque = mrq;
         this.cout_realise = cr;
-        this.sommet_pere = pere;
+        this.arc_pere = pere;
         this.som_dest = dest;
     }
 

@@ -37,12 +37,12 @@ public class DijkstraAlgorithm extends ShortestPathAlgorithm {
         // liste:
         Label[] allLabels = new Label[nbNodes];
 
-        BuildLabels(allLabels);
+        BuildLabels(allLabels, data);
         
         // Predecesseurs :
         Arc[] allpredArcs = new Arc[nbNodes];
 
-        Label LabelOrigin = new Label(data.getOrigin(), true, 0, null); // Le sommet origine est marqué car on connait son coût
+        Label LabelOrigin = newLabel(data.getOrigin(), true, 0, null, data); // Le sommet origine est marqué car on connait son coût
         allLabels[LabelOrigin.getSommet().getId()] = LabelOrigin;                
         
         heap.insert(LabelOrigin);
@@ -77,12 +77,12 @@ public class DijkstraAlgorithm extends ShortestPathAlgorithm {
                     }
 
                     // le cout compare est different du nouveau cout : pour le cas Astar, il ne faut pas oublier d'y rajouter le cout jusqu'a la destination 
-                    if ((newCost + label_y.getTotalCost()-label_y.getCost()) < oldCost || Double.isInfinite(oldCost)) {
+                    if ((newCost + label_y.getTotalCost() - label_y.getCost()) < oldCost || Double.isInfinite(oldCost)) {
                         if (label_y.marque == true && Double.isFinite(oldCost)) {
                             heap.remove(label_y);
                         }
                         label_y.cout_realise = newCost; // Mise à jour du coût
-                        label_y.sommet_pere = arc; // Mis à jour du prédécesseur pour y
+                        label_y.arc_pere = arc; // Mis à jour du prédécesseur pour y
                         allLabels[y.getId()] = label_y;
                         heap.insert(label_y);
                         allpredArcs[arc.getDestination().getId()] = arc;
@@ -131,17 +131,21 @@ public class DijkstraAlgorithm extends ShortestPathAlgorithm {
         return solution;
     }
 
-    public void BuildLabels(Label[] labels) {
+    protected void BuildLabels(Label[] labels, ShortestPathData data) {
         
         Graph graph = data.getGraph();
         final int nbNodes = graph.size();
         // INITIALISATION
         for (int i = 0; i < nbNodes; i++) {
             Node node_i = graph.getNodes().get(i);
-            Label label_i = new Label(node_i, false, (int) Double.POSITIVE_INFINITY, null);
+            Label label_i = newLabel(node_i, false, Double.POSITIVE_INFINITY, null, data);
             labels[i] = label_i;
             //System.out.println("Initialisation");
         }
+    }
+
+    protected Label newLabel(Node node, boolean mrq, double cr, Arc pere, ShortestPathData data) {
+        return new Label(node, mrq, cr, pere);
     }
 
 }

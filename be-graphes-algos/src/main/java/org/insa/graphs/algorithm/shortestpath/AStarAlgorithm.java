@@ -1,5 +1,6 @@
 package org.insa.graphs.algorithm.shortestpath;
 
+import org.insa.graphs.model.Arc;
 import org.insa.graphs.model.Graph;
 import org.insa.graphs.model.Node;
 
@@ -9,18 +10,10 @@ public class AStarAlgorithm extends DijkstraAlgorithm {
         super(data);
     }
 
-    @Override
-    public void BuildLabels(Label[] labels) {
-        final ShortestPathData data = getInputData();
-        Graph graph = data.getGraph();
-        final int nbNodes = graph.size();
-        // INITIALISATION
-        for (int i = 0; i < nbNodes; i++) {
-            Node node_i = graph.getNodes().get(i);
-            Label label_i = new LabelStar(node_i, false, (int) Double.POSITIVE_INFINITY, null, data.getDestination(), data);
-            labels[i] = label_i;
-            //System.out.println("Initialisation");
-        }
+    
+
+    protected Label newLabel(Node node, boolean mrq, double cr, Arc pere, ShortestPathData data) {
+        return new LabelStar(node, mrq, cr, pere, data);
     }
 
 }
