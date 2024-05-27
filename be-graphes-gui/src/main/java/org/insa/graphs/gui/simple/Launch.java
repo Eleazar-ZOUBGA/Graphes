@@ -61,8 +61,8 @@ public class Launch {
         //final String pathName = "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Paths/path_fr_insa_tour.path";
 
         //fonctionne pas
-        final String mapName = "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Maps/haute-garonne.mapgr";
-        final String pathName = "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Paths/path_fr31_insa_bikini_motorcar.path";
+        final String mapName = "/home/eleazar/Documents/Be_Graph/Graphes-et-Algorithmes/Maps/haute-garonne.mapgr";
+        final String pathName = "/home/eleazar/Documents/Be_Graph/Graphes-et-Algorithmes/Paths/path_fr31_insa_bikini_motorcar.path";
 
         //final String mapName = "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Maps/haute-garonne.mapgr";
         //final String pathName = "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Paths/path_fr31_insa_bikini_canal.path";

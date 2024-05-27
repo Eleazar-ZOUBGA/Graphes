@@ -65,8 +65,8 @@ public class DijkstraTest {
 
         // Test sur le même graphe mais avec plusieurs noeuds différents : 
 
-        final String mapName = "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Maps/toulouse.mapgr";
-        //final String pathName = "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Paths/path_fr31_insa_bikini_canal.path";
+        final String mapName = "/home/eleazar/Documents/Be_Graph/Graphes-et-Algorithmes/Maps/haute-garonne.mapgr";
+        //final String pathName = "/home/eleazar/Documents/Be_Graph/Graphes-et-Algorithmes/Paths/path_fr31_insa_bikini_canal.path";
 
         //final String mapName = "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Maps/haute-garonne.mapgr";
         //final String pathName = "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Paths/path_fr31_insa_aeroport_time.path";
@@ -104,11 +104,13 @@ public class DijkstraTest {
         ShortestPathSolution solutionDijkstra = null; // Variable de retour pour l'algorithme de Dijkstra
         ShortestPathSolution solutionAStar = null; // Variable de retour pour l'algorithme de BellmanFord
         List<Node> allNodes = graph.getNodes(); //Récupérer la liste des noeuds du graph donnés
+        long somD = (long)0;
+        long somA = (long)0;
 
 
-
+        int nbr_fail = 0;
         // Test pour tous les arcs autorisés
-        for(int j = 0; j<graph.size(); j++){
+        for(int j = 0; j < 100; j++){   // j<graph.size()
             Random r = new Random();
             Random s = new Random();
             startNode = allNodes.get((int) r.nextInt(graph.size()));
@@ -134,6 +136,8 @@ public class DijkstraTest {
             solutionAStar = A.run();
             long endAStar = System.nanoTime();
             long timeAStar = endAStar - beginAStar;
+            long timeDijS = timeDij/(long)1000000;
+            long timeAStarS = timeAStar/(long)1000000;
 
 
 
@@ -143,32 +147,35 @@ public class DijkstraTest {
                 float lenD = solutionDijkstra.getPath().getLength();
                 float lenA = solutionAStar.getPath().getLength();
                 if((Float.compare(lenB, lenD)) == 0 ){
-                   System.out.println("Length of B and D is the same");
+                   //System.out.println("Length of B and D is the same");
 
                     //Si Dijkstra est correct, on vérifie AStar à partir de Dijkstra
                     if((Float.compare(lenD, lenA)) == 0 ){
-                        System.out.println("Length of D and A is the same");
+                        //System.out.println("Length of D and A is the same");
 
                         //Comparer efficacité Dijkstra et AStar
-                        System.out.println("Temps d'exécution Bel : " + timeBel/1000000);
-                        System.out.println("Temps d'exécution Dijkstra : " + timeDij/1000000);
+                        //System.out.println("Temps d'exécution Bel : " + timeBel/1000000);
+                        //System.out.println("Temps d'exécution Dijkstra : " + timeDijS);
+                        somA += timeAStarS;
                         //System.out.println("Temps de début Dijkstra : " + beginDij);
                         //System.out.println("Temps de fin Dijkstra : " + endDij);
-                        System.out.println("Temps d'exécution AStar : " + timeAStar/1000000);
+                        //System.out.println("Temps d'exécution AStar : " + timeAStarS);
+                        somD += timeDijS;
                         //System.out.println("Temps de début AStar : " + beginAStar);
                         //System.out.println("Temps de fin AStar : " + endAStar);
                     }
                     else{
                         System.out.println("Length of D and A isn't the same, FAIL");
-                        System.out.println("Noeud d'origine : " + solutionDijkstra.getPath().getOrigin().getId());
-                        System.out.println("Noeud de destination : " + solutionDijkstra.getPath().getDestination().getId());
+                        nbr_fail++;
+                        //System.out.println("Noeud d'origine : " + solutionDijkstra.getPath().getOrigin().getId());
+                        //System.out.println("Noeud de destination : " + solutionDijkstra.getPath().getDestination().getId());
                     }
 
                 }
                 else{
                     System.out.println("Length of B and D isn't the same, FAIL");
-                    System.out.println("Noeud d'origine : " + solutionDijkstra.getPath().getOrigin().getId());
-                    System.out.println("Noeud de destination : " + solutionDijkstra.getPath().getDestination().getId());
+                    //System.out.println("Noeud d'origine : " + solutionDijkstra.getPath().getOrigin().getId());
+                    //System.out.println("Noeud de destination : " + solutionDijkstra.getPath().getDestination().getId());
                 }
             }
             else
@@ -177,6 +184,12 @@ public class DijkstraTest {
             }
 
         }
+
+        long moyA = somA / (long)(100-nbr_fail);
+        long moyD = somD / (long)(100-nbr_fail);
+
+        System.out.println("La moyenne du temps d'exécution de Dijkstra est : " + moyD);
+        System.out.println("La moyenne du temps d'exécution de A star est : " + moyA);
         
 
     }
