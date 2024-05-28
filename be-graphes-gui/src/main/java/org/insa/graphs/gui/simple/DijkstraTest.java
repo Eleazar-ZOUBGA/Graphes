@@ -65,7 +65,7 @@ public class DijkstraTest {
 
         // Test sur le même graphe mais avec plusieurs noeuds différents : 
 
-        final String mapName = "/home/eleazar/Documents/Be_Graph/Graphes-et-Algorithmes/Maps/haute-garonne.mapgr";
+        final String mapName = "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Maps/insa.mapgr";
         //final String pathName = "/home/eleazar/Documents/Be_Graph/Graphes-et-Algorithmes/Paths/path_fr31_insa_bikini_canal.path";
 
         //final String mapName = "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Maps/haute-garonne.mapgr";
@@ -102,10 +102,14 @@ public class DijkstraTest {
 
         ShortestPathSolution solutionBellmanFord = null; // Variable de retour pour l'algorithme de BellmanFord
         ShortestPathSolution solutionDijkstra = null; // Variable de retour pour l'algorithme de Dijkstra
+        ShortestPathSolution solutionDijkstra2 = null; // Variable de retour pour l'algorithme de Dijkstra
         ShortestPathSolution solutionAStar = null; // Variable de retour pour l'algorithme de BellmanFord
         List<Node> allNodes = graph.getNodes(); //Récupérer la liste des noeuds du graph donnés
-        long somD = (long)0;
-        long somA = (long)0;
+
+        long beginBel, endBel, beginDij, endDij, beginAStar, endAStar, beginDij2, endDij2 = 0L;
+        long somD = 0L;
+        long somD2 = 0L;
+        long somA = 0L;
 
 
         int nbr_fail = 0;
@@ -115,26 +119,33 @@ public class DijkstraTest {
             Random s = new Random();
             startNode = allNodes.get((int) r.nextInt(graph.size()));
             lastNode = allNodes.get((int) s.nextInt(graph.size()));
-            ArcInspector graphInspector = ArcInspectorFactory.getAllFilters().get(2); // i est itéré pour toutes les conditions de arcinspector, tous les types de scénarios
+            ArcInspector graphInspector = ArcInspectorFactory.getAllFilters().get(1); // i est itéré pour toutes les conditions de arcinspector, tous les types de scénarios
+            ArcInspector graphInspector2 = ArcInspectorFactory.getAllFilters().get(2);
             final ShortestPathData data = new ShortestPathData(graph, startNode, lastNode, graphInspector);
+            final ShortestPathData data2 = new ShortestPathData(graph, startNode, lastNode, graphInspector2);
             BellmanFordAlgorithm B = new BellmanFordAlgorithm(data);
             DijkstraAlgorithm D = new DijkstraAlgorithm(data);
+            DijkstraAlgorithm D2 = new DijkstraAlgorithm(data2);
             AStarAlgorithm A = new AStarAlgorithm(data);
 
-
-            long beginBel = System.nanoTime();
+            beginBel = System.nanoTime();
             solutionBellmanFord = B.run();
-            long endBel = System.nanoTime();
+            endBel = System.nanoTime();
             long timeBel = endBel - beginBel ;
 
-            long beginDij = System.nanoTime();
+            beginDij = System.nanoTime();
             solutionDijkstra = D.run();
-            long endDij = System.nanoTime();
+            endDij = System.nanoTime();
             long timeDij = endDij - beginDij ;
 
-            long beginAStar = System.nanoTime();
+            beginDij2 = System.nanoTime();
+            solutionDijkstra2 = D2.run();
+            endDij2 = System.nanoTime();
+            long timeDij2 = endDij2 - beginDij2 ;
+
+            beginAStar = System.nanoTime();
             solutionAStar = A.run();
-            long endAStar = System.nanoTime();
+            endAStar = System.nanoTime();
             long timeAStar = endAStar - beginAStar;
             long timeDijS = timeDij/(long)1000000;
             long timeAStarS = timeAStar/(long)1000000;
@@ -154,13 +165,14 @@ public class DijkstraTest {
                         //System.out.println("Length of D and A is the same");
 
                         //Comparer efficacité Dijkstra et AStar
-                        //System.out.println("Temps d'exécution Bel : " + timeBel/1000000);
-                        //System.out.println("Temps d'exécution Dijkstra : " + timeDijS);
-                        somA += timeAStarS;
+                        System.out.println("Temps d'exécution Bel : " + timeBel);
+                        System.out.println("Temps d'exécution Dijkstra : " + timeDij);
+                        somA += timeAStar;
                         //System.out.println("Temps de début Dijkstra : " + beginDij);
                         //System.out.println("Temps de fin Dijkstra : " + endDij);
-                        //System.out.println("Temps d'exécution AStar : " + timeAStarS);
-                        somD += timeDijS;
+                        System.out.println("Temps d'exécution AStar : " + timeAStar);
+                        somD += timeDij;
+                        somD2 += timeDij2;
                         //System.out.println("Temps de début AStar : " + beginAStar);
                         //System.out.println("Temps de fin AStar : " + endAStar);
                     }
@@ -187,8 +199,10 @@ public class DijkstraTest {
 
         long moyA = somA / (long)(100-nbr_fail);
         long moyD = somD / (long)(100-nbr_fail);
+        long moyD2 = somD2 / (long)(100-nbr_fail);
 
-        System.out.println("La moyenne du temps d'exécution de Dijkstra est : " + moyD);
+        System.out.println("La moyenne du temps d'exécution de DijkstraShortest est : " + moyD);
+        System.out.println("La moyenne du temps d'exécution de DijkstraFastest est : " + moyD2);
         System.out.println("La moyenne du temps d'exécution de A star est : " + moyA);
         
 
