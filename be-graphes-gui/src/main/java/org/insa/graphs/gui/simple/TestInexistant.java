@@ -65,7 +65,7 @@ public class TestInexistant {
 
         // Test sur le même graphe mais avec plusieurs noeuds différents : 
 
-        final String mapName = "/home/eleazar/Documents/Be_Graph/Graphes-et-Algorithmes/Maps/new-zealand.mapgr";
+        final String mapName = "C:\\\\Users\\\\eleaz\\\\OneDrive\\\\Documents\\\\Cours 3ème Année\\\\2e semestre\\\\Be_Graphe\\\\Graphes-et-Algorithmes\\\\Maps/french-polynesia.mapgr";
         //final String pathName = "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Paths/path_fr31_insa_bikini_canal.path";
 
         //final String mapName = "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Maps/haute-garonne.mapgr";
@@ -107,8 +107,8 @@ public class TestInexistant {
 
 
         // Test pour tous les arcs autorisés
-        startNode = allNodes.get(191944);
-        lastNode = allNodes.get(257452);
+        startNode = allNodes.get(1272);
+        lastNode = allNodes.get(9446);
         ArcInspector graphInspector = ArcInspectorFactory.getAllFilters().get(0); // i est itéré pour toutes les conditions de arcinspector, tous les types de scénarios
         final ShortestPathData data = new ShortestPathData(graph, startNode, lastNode, graphInspector);
         BellmanFordAlgorithm B = new BellmanFordAlgorithm(data);

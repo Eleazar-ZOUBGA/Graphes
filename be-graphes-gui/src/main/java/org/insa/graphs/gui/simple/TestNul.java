@@ -65,7 +65,7 @@ public class TestNul {
 
         // Test sur le même graphe mais avec plusieurs noeuds différents : 
 
-        final String mapName = "/home/eleazar/Documents/Be_Graph/Graphes-et-Algorithmes/Maps/carre.mapgr";
+        final String mapName = "C:\\\\Users\\\\eleaz\\\\OneDrive\\\\Documents\\\\Cours 3ème Année\\\\2e semestre\\\\Be_Graphe\\\\Graphes-et-Algorithmes\\\\Maps/carre.mapgr";
         //final String pathName = "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Paths/path_fr31_insa_bikini_canal.path";
 
         //final String mapName = "/mnt/commetud/3eme Annee MIC/Graphes-et-Algorithmes/Maps/haute-garonne.mapgr";
